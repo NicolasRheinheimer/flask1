@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Formulário de Adição de Tarefas -->
+<h2>Adicionar Nova Tarefa</h2>
+<form method="POST" action="{{ url_for('main.adicionar_tarefa') }}">
+    <input type="text" name="descricao" placeholder="Digite uma nova tarefa..." required>
+    <button type="submit">Adicionar</button>
+</form>
+
+<!-- Lista de Tarefas -->
+<h2>Suas Tarefas</h2>
+
+{% if tarefas %}
+    {% for tarefa in tarefas %}
+    <div>
+        <strong>{{ tarefa.descricao }}</strong>
+        <a href="{{ url_for('main.editar_tarefa', tarefa_id=tarefa.id) }}">Editar</a>
+        <a href="{{ url_for('main.excluir_tarefa', tarefa_id=tarefa.id) }}">Excluir</a>
+    </div>
+    {% endfor %}
+{% else %}
+    <p>Nenhuma tarefa encontrada.</p>
+{% endif %}
+{% endblock %}

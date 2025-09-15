@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Editar Tarefa{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('main.index') }}">← Voltar</a>
+
+<h2>Editar Tarefa</h2>
+
+<form method="POST">
+    <input type="text" name="descricao" value="{{ tarefa.descricao }}" required>
+    <button type="submit">Salvar</button>
+</form>
+{% endblock %}

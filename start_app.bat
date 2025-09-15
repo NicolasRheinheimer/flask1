@@ -1,0 +1,6 @@
+@echo off
+echo Ativando ambiente virtual...
+call venv\Scripts\activate.bat
+echo Executando aplicacao Flask...
+python3 run.py
+pause
